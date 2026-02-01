@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dumebi, Be My Valentine 💗</title>
+
+    <!-- React CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      .card {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        z-index: 2;
+        max-width: 350px;
+      }
+
+      h1 {
+        color: #ff4d8d;
+        margin-bottom: 10px;
+        font-size: 28px;
+      }
+
+      p {
+        color: #555;
+        font-size: 17px;
+      }
+
+      .from {
+        margin-top: 20px;
+        font-size: 15px;
+        color: #ff4d8d;
+        font-weight: bold;
+      }
+
+      video {
+        width: 100%;
+        border-radius: 12px;
+        margin: 12px 0;
+      }
+
+      .buttons {
+        margin-top: 15px;
+        position: relative;
+        height: 80px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 15px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      .yes {
+        background: #ff4d8d;
+        color: white;
+      }
+
+      .no {
+        background: #f0f0f0;
+        position: absolute;
+      }
+
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+        z-index: 1;
+      }
+
+      .confetti {
+        position: fixed;
+        top: -10px;
+        width: 8px;
+        height: 12px;
+        background: pink;
+        animation: fall 3s linear forwards;
+        z-index: 3;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      function playSoftRomanticMusic() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.05;
+        gain.connect(ctx.destination);
+
+        function playTone(freq, time) {
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          osc.connect(gain);
+          osc.start(ctx.currentTime + time);
+          osc.stop(ctx.currentTime + time + 0.6);
+        }
+
+        const notes = [261.63, 329.63, 392.0, 329.63];
+        let t = 0;
+        setInterval(() => {
+          playTone(notes[t % notes.length], 0);
+          t++;
+        }, 800);
+      }
+
+      function App() {
+        const [noStyle, setNoStyle] = React.useState({
+          left: "140px",
+          top: "0px",
+        });
+
+        const hearts = Array.from({ length: 14 });
+
+        React.useEffect(() => {
+          document.body.addEventListener("click", playSoftRomanticMusic, {
+            once: true,
+          });
+        }, []);
+
+        function moveNoButton() {
+          const x = Math.random() * 200;
+          const y = Math.random() * 50;
+          setNoStyle({
+            left: x + "px",
+            top: y + "px",
+          });
+        }
+
+        function shootConfetti() {
+          for (let i = 0; i < 40; i++) {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.background = [
+              "#ff4d8d",
+              "#ffd1dc",
+              "#ffb6c1",
+              "#ff69b4",
+            ][Math.floor(Math.random() * 4)];
+            confetti.style.animationDuration = 2 + Math.random() * 2 + "s";
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+          }
+        }
+
+        function sayYes() {
+          shootConfetti();
+          alert(
+            "Thank you for choosing Real Nigga 101 as your Valentine 💘😌"
+          );
+        }
+
+        return (
+          <>
+            {hearts.map((_, i) => (
+              <div
+                key={i}
+                className="heart"
+                style={{
+                  left: Math.random() * 100 + "vw",
+                  animationDelay: Math.random() * 5 + "s",
+                }}
+              >
+                💗
+              </div>
+            ))}
+
+            <div className="card">
+              <h1>Dumebi 💕</h1>
+              <p>Will you be my Valentine?</p>
+
+              {/* Replace video.mp4 with your own video file */}
+              <video src="video.mp4" autoplay muted loop controls></video>
+
+              <div className="buttons">
+                <button className="yes" onClick={sayYes}>
+                  Yes 💖
+                </button>
+                <button
+                  className="no"
+                  style={noStyle}
+                  onMouseEnter={moveNoButton}
+                >
+                  No 😝
+                </button>
+              </div>
+
+              <div className="from">— From Osagie 💘</div>
+            </div>
+          </>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
